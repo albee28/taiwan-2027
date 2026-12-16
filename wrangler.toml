@@ -1,1 +1,5 @@
+name = "taiwan-2027"
+compatibility_date = "2026-12-16"
 
+[assets]
+directory = "./public"
