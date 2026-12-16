@@ -1,0 +1,296 @@
+<footer>
+  台湾 6 日 · 2027.01.11–01.16<br>
+  所有时间均为台湾时间 UTC+8
+</footer>
+
+</div>
+
+<script>
+var DAYS=[
+{n:1,date:"2027-01-11",wd:"周一",city:"台北",color:"#e8734a",stay:"N Hotel（台北·西门町）",
+ map:"M 218,140 L 255,115",pts:[[218,140,"桃机"],[255,115,"台北"]],
+ stops:[
+  ["06:00","抵达 KLIA1","国际线建议起飞前 3 小时",""],
+  ["09:20","MH366 起飞 · 吉隆坡 T1","飞行 4h50m",""],
+  ["14:10","抵达桃园机场 T1","台湾与马来西亚同时区，无时差",""],
+  ["15:00","出境 + 买悠游卡","T1 入境大厅",""],
+  ["15:30","机场捷运 → 台北车站","直达车约 38 分钟",""],
+  ["16:30","check-in N Hotel","台北·西门町","N Hotel 台北"],
+  ["18:30","晚餐 · 开喜卤肉专卖店","打车约 8.7km","开喜卤肉专卖店 台北"],
+  ["20:00","台北101 + 惠安公园","步行 8 分钟","台北101"],
+  ["21:00","临江街夜市","打车约 1.5km","临江街观光夜市"],
+  ["22:00","回 N Hotel","打车约 5.5km","N Hotel 台北"]
+ ]},
+
+{n:2,date:"2027-01-12",wd:"周二",city:"台北 → 花莲",color:"#3f8f6f",stay:"康桥商旅花莲馆",
+ map:"M 255,115 L 272,295",pts:[[255,115,"台北"],[272,295,"花莲"]],
+ stops:[
+  ["07:00","起床","",""],
+  ["08:00","早餐 · 美好美快餐","步行 2 分钟","美好美快餐 台北"],
+  ["09:00","checkout → 台北车站","800 米，步行或打车","台北车站"],
+  ["09:45","台铁 台北→花莲","2h26m，双数座位靠海","",1],
+  ["12:11","抵达花莲车站 · 曾记麻薯","步行 1 分钟","花莲车站"],
+  ["12:20","康桥商旅花莲馆 寄放行李","步行 450m，15:00 才能入住","康桥商旅花莲馆"],
+  ["12:45","包车出发","太鲁阁 + 七星潭 半日","",1],
+  ["13:30","太鲁阁国家公园","园区内有简餐。开放路段以现场管制为准","太鲁阁国家公园游客中心"],
+  ["17:00","七星潭海岸","冬季禁止下水，40 分钟足够","七星潭"],
+  ["19:00","东大门夜市","","东大门夜市"],
+  ["21:00","回 康桥商旅花莲馆","","康桥商旅花莲馆"]
+ ]},
+
+{n:3,date:"2027-01-13",wd:"周三",city:"花莲 → 高雄",color:"#4a7fd4",stay:"康桥商旅站前馆（高雄）",
+ map:"M 272,295 L 152,432",pts:[[272,295,"花莲"],[152,432,"高雄"]],
+ stops:[
+  ["05:00","起床","",""],
+  ["05:45","checkout → 花莲车站","步行 3 分钟","花莲车站"],
+  ["06:00","台铁 花莲→高雄","约 4h30m，南回线","",1],
+  ["10:30","抵达高雄车站","","高雄车站"],
+  ["10:45","康桥商旅站前馆 寄放行李","步行 10 分钟，15:00 才能入住","康桥商旅站前馆"],
+  ["11:30","驳二艺术特区","打车 3.7km","驳二艺术特区"],
+  ["12:30","午餐 · 春水堂（驳二）","","春水堂 驳二"],
+  ["15:00","打狗英国领事馆","打车 3.7km。需确认闭馆时间","打狗英国领事馆"],
+  ["16:30","西子湾","步行 17 分钟","西子湾"],
+  ["17:20","日落","",""],
+  ["18:15","爱河","打车 7.7km，可坐船","爱河"],
+  ["19:30","六合夜市","","六合夜市"],
+  ["21:00","回 康桥商旅站前馆","","康桥商旅站前馆"]
+ ]},
+
+{n:4,date:"2027-01-14",wd:"周四",city:"高雄 → 小琉球",color:"#d4a017",stay:"乐屿海景民宿（小琉球）",
+ map:"M 152,432 L 140,458 L 105,482",pts:[[152,432,"高雄"],[140,458,"东港"],[105,482,"小琉球"]],
+ stops:[
+  ["06:00","起床","",""],
+  ["07:00","早餐（酒店）","",""],
+  ["07:30","checkout → 高雄车站","步行 2 分钟","高雄车站"],
+  ["07:35","高雄车站 → 高铁左营站","10 分钟","高铁左营站"],
+  ["08:00","台湾好行 9127D → 东琉线码头","50 分钟。班次少，需核实 08:00 这班","",1],
+  ["09:30","东琉线快船 → 小琉球白沙尾港","25 分钟","",1],
+  ["10:15","租电动协力车","双人免驾照车","",1],
+  ["10:40","check-in 乐屿海景民宿","骑车 7 分钟","乐屿海景民宿"],
+  ["11:00","龙虾洞","骑车 4 分钟","龙虾洞"],
+  ["12:00","花瓶岩","骑车 8 分钟","花瓶岩"],
+  ["13:00","午餐 · 澎发号米粉","骑车 24 分钟","澎发号米粉"],
+  ["14:00","美人洞","骑车 8 分钟","美人洞"],
+  ["15:30","蛤板湾","骑车 16 分钟","蛤板湾"],
+  ["16:30","落日亭","骑车 10 分钟","落日亭"],
+  ["18:00","晚餐 · 欧约 OCEAN 餐酒馆","骑车 2 分钟","欧约OCEAN餐酒馆"],
+  ["20:00","回 乐屿海景民宿","骑车 21 分钟","乐屿海景民宿"]
+ ]},
+
+{n:5,date:"2027-01-15",wd:"周五",city:"小琉球 → 台北 → 九份",color:"#a855c7",stay:"台北丽莱商旅",
+ map:"M 105,482 L 140,458 L 152,432 L 255,115 L 288,100",pts:[[105,482,"小琉球"],[140,458,"东港"],[152,432,"高雄"],[255,115,"台北"],[288,100,"九份"]],
+ stops:[
+  ["06:30","起床","",""],
+  ["07:15","早餐 · 洪妈妈早餐店","酒店早餐券，只外带","洪妈妈早餐店"],
+  ["07:45","回民宿 checkout","",""],
+  ["08:15","码头还车","8:45 前到码头","白沙尾港"],
+  ["09:00","东琉线船 → 东港","25 分钟","",1],
+  ["09:30","东港 → 左营高铁站","打车 50 分钟","高铁左营站"],
+  ["11:30","高铁 左营→台北","约 2 小时。必须坐高铁，台铁要 4.5h","",1],
+  ["13:30","抵达台北车站","行李寄存约 NT$90","台北车站"],
+  ["13:45","台铁区间车 → 瑞芳","50 分钟","瑞芳车站"],
+  ["14:35","瑞芳车站","对面有吃的",""],
+  ["15:00","平溪线 瑞芳→十分","约 1 小时一班，错过要等下一班","",1],
+  ["15:30","十分老街","步行 15 分钟。放天灯、静安吊桥","十分老街"],
+  ["17:30","十分 → 瑞芳","","瑞芳车站"],
+  ["18:00","瑞芳 → 九份老街","15 分钟，788／827／965","九份老街"],
+  ["18:30","九份老街晚餐","九份传统鱼丸、幸福堂",""],
+  ["19:30","竖崎路红灯笼石阶 → 基山观海亭","同一条路往上走，山顶看夜景","基山观海亭"],
+  ["20:30","九份 → 台北","965 末班 21:00，务必赶末班","台北车站"],
+  ["22:00","台北车站 → hotel","步行 10 分钟",""],
+  ["22:15","check-in 台北丽莱商旅","","台北丽莱商旅"],
+  ["22:20","西门町商圈","步行 5 分钟。Airspace／Popmart 23:00 关","西门町"],
+  ["23:30","回 台北丽莱商旅","","台北丽莱商旅"]
+ ]},
+
+{n:6,date:"2027-01-16",wd:"周六",city:"台北 → 桃园机场",color:"#8b8f96",stay:"—",
+ map:"M 255,115 L 218,140",pts:[[255,115,"台北"],[218,140,"桃机"]],
+ stops:[
+  ["07:30","起床","",""],
+  ["08:30","早餐（酒店）","",""],
+  ["09:00","checkout","",""],
+  ["09:15","彩虹道","步行 11 分钟","彩虹桥 台北"],
+  ["09:30","西门红楼","步行 2 分钟","西门红楼"],
+  ["09:45","西门町 买伴手礼","","西门町"],
+  ["11:00","天天利美食坊","步行 5 分钟","天天利美食坊"],
+  ["11:30","西门捷运站 → 台北车站","板南线 1 站",""],
+  ["11:35","台北车站 → 机场捷运 A1","站内步行 10 分钟，往 Y 区",""],
+  ["11:45","A1 → 桃园机场","35 分钟。认准紫色直达车","桃园机场第一航厦"],
+  ["12:20","抵达机场","起飞前 2h50m，充裕",""],
+  ["15:10","MH367 起飞 · 桃园 T1","飞行 4h55m，20:05 抵达吉隆坡",""]
+ ]}
+];
+
+var BOOKINGS=[
+ {ic:"✈",t:"MH366　吉隆坡 T1 09:20 → 桃园 T1 14:10",d:"1/11 周一 · 飞行 4h50m · 空客 A330-300",s:"ok",st:"已出票"},
+ {ic:"✈",t:"MH367　桃园 T1 15:10 → 吉隆坡 T1 20:05",d:"1/16 周六 · 飞行 4h55m · 空客 A330-900",s:"ok",st:"已出票"},
+ {ic:"🏨",t:"N Hotel",d:"1/11 夜 · 台北·西门町 · 双人床 · 不含早",s:"wait",st:"待订"},
+ {ic:"🏨",t:"康桥商旅 花莲馆",d:"1/12 夜 · 花莲 · 双人床 · 含早 · 距车站步行 450m",s:"wait",st:"待订"},
+ {ic:"🏨",t:"康桥商旅 站前馆",d:"1/13 夜 · 高雄 · 双人床 · 含早 · 距车站步行 10 分钟",s:"wait",st:"待订"},
+ {ic:"🏨",t:"乐屿海景民宿",d:"1/14 夜 · 小琉球 · 双人床 · 不含早",s:"wait",st:"待订"},
+ {ic:"🏨",t:"台北丽莱商旅",d:"1/15 夜 · 台北 · 双床间 · 含早 · 周六，房价偏高",s:"wait",st:"待订"},
+ {ic:"🚆",t:"台铁 台北 → 花莲 09:45",d:"1/12 · 2h26m · 双数座位靠海",s:"wait",st:"待订"},
+ {ic:"🚆",t:"台铁 花莲 → 高雄 06:00",d:"1/13 · 约 4h30m · 南回线",s:"wait",st:"待订"},
+ {ic:"🚄",t:"高铁 左营 → 台北 11:30",d:"1/15 · 约 2h · 约 NT$1,490／人",s:"wait",st:"待订"},
+ {ic:"⛴",t:"东港 → 小琉球 09:30",d:"1/14 · 东琉线快船 · 25 分钟",s:"wait",st:"待订"},
+ {ic:"⛴",t:"小琉球 → 东港 09:00",d:"1/15 · 东琉线快船 · 25 分钟",s:"wait",st:"待订"},
+ {ic:"🚐",t:"花莲包车（太鲁阁 + 七星潭）",d:"1/12 下午 · 半日 · 2 人约 NT$2,500–3,500",s:"wait",st:"待订"},
+ {ic:"🛵",t:"小琉球 双人电动协力车",d:"1/14–1/15 · 免驾照 · 需确认还车时间",s:"wait",st:"待订"},
+ {ic:"🎫",t:"打狗英国领事馆 门票",d:"1/13 · 需确认闭馆时间",s:"wait",st:"待订"}
+];
+
+function pad(n){return n<10?"0"+n:""+n}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function mapsSearch(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q)}
+function mapsDir(q){return "https://www.google.com/maps/dir/?api=1&destination="+encodeURIComponent(q)+"&travelmode=transit"}
+
+(function(){
+  var h="";
+  for(var i=0;i<BOOKINGS.length;i++){
+    var b=BOOKINGS[i];
+    h+='<div class="bk-row"><div class="bk-ic">'+b.ic+'</div><div class="bk-b">'
+      +'<div class="bk-t">'+esc(b.t)+'<span class="tag '+b.s+'">'+b.st+'</span></div>'
+      +'<div class="bk-d">'+esc(b.d)+'</div></div></div>';
+  }
+  document.getElementById("bkList").innerHTML=h;
+})();
+
+function miniMap(day){
+  var pts=day.pts,xs=[],ys=[],i;
+  for(i=0;i<pts.length;i++){xs.push(pts[i][0]);ys.push(pts[i][1])}
+  var minX=Math.min.apply(null,xs)-30,maxX=Math.max.apply(null,xs)+30;
+  var minY=Math.min.apply(null,ys)-26,maxY=Math.max.apply(null,ys)+26;
+  var w=maxX-minX,ht=maxY-minY;
+  var d="";
+  for(i=0;i<pts.length;i++){d+=(i?" L ":"M ")+pts[i][0]+","+pts[i][1]}
+  var s='<svg viewBox="'+minX+" "+minY+" "+w+" "+ht+'" role="img" aria-label="当日路线">';
+  s+='<path d="'+d+'" fill="none" stroke="'+day.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="'+(day.n===5?"7 6":"0")+'"/>';
+  for(i=0;i<pts.length;i++){
+    s+='<circle cx="'+pts[i][0]+'" cy="'+pts[i][1]+'" r="5" fill="'+day.color+'" stroke="var(--card)" stroke-width="2.5"/>';
+    s+='<text x="'+pts[i][0]+'" y="'+(pts[i][1]-11)+'" font-size="11" font-weight="700" fill="var(--muted)" text-anchor="middle">'+esc(pts[i][2])+'</text>';
+  }
+  return s+"</svg>";
+}
+
+function dayNav(day){
+  var p=[],i;
+  for(i=0;i<day.stops.length;i++){if(day.stops[i][3])p.push(day.stops[i][3])}
+  if(p.length<2)return null;
+  var origin=p[0],dest=p[p.length-1],mid=p.slice(1,-1);
+  if(mid.length>9)mid=mid.slice(0,9);
+  var u="https://www.google.com/maps/dir/?api=1&origin="+encodeURIComponent(origin)
+    +"&destination="+encodeURIComponent(dest)+"&travelmode=driving";
+  if(mid.length){
+    var w=[];
+    for(i=0;i<mid.length;i++)w.push(encodeURIComponent(mid[i]));
+    u+="&waypoints="+w.join("|");
+  }
+  return u;
+}
+
+(function(){
+  var out="",i,j;
+  for(i=0;i<DAYS.length;i++){
+    var d=DAYS[i];
+    out+='<div class="card day">';
+    out+='<div class="day-h"><div class="day-n" style="background:'+d.color+'">'+d.n+'</div>'
+       +'<div class="day-t"><b>'+d.date.slice(5).replace("-","/")+' '+d.wd+' · '+esc(d.city)+'</b>'
+       +'<span>住：'+esc(d.stay)+'</span></div></div>';
+    for(j=0;j<d.stops.length;j++){
+      var s=d.stops[j];
+      out+='<div class="row"><div class="tm">'+s[0]+'</div><div class="ct"><b>'+esc(s[1])
+        +(s[4]?'<span class="badge">需预订</span>':'')+'</b>';
+      if(s[2])out+='<div class="nt'+(/需确认|务必|注意|禁止|封闭|末班|错过/.test(s[2])?' warn':'')+'">'+esc(s[2])+'</div>';
+      if(s[3])out+='<a class="pl" href="'+mapsDir(s[3])+'" target="_blank" rel="noopener">导航 →</a>';
+      out+='</div></div>';
+    }
+    var nu=dayNav(d);
+    out+='<details><summary>展开当日路线</summary><div class="dbody">'+miniMap(d);
+    if(nu)out+='<a class="navbtn" href="'+nu+'" target="_blank" rel="noopener">一键多点导航（全天 '+d.pts.length+' 站）</a>';
+    out+='</div></details>';
+    out+='</div>';
+  }
+  document.getElementById("days").innerHTML=out;
+})();
+
+var ALL=[];
+(function(){
+  for(var i=0;i<DAYS.length;i++){
+    var d=DAYS[i];
+    for(var j=0;j<d.stops.length;j++){
+      var s=d.stops[j];
+      ALL.push({dt:new Date(d.date+"T"+s[0]+":00+08:00"),title:s[1],day:d.n,date:d.date,time:s[0],note:s[2]});
+    }
+  }
+  ALL.sort(function(a,b){return a.dt-b.dt});
+})();
+
+function fmtTW(dt){
+  var p=new Intl.DateTimeFormat("zh-CN",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(dt);
+  var o={};for(var i=0;i<p.length;i++)o[p[i].type]=p[i].value;
+  return o.month+"/"+o.day+" "+o.hour+":"+o.minute;
+}
+function localOffsetMin(){return -new Date().getTimezoneOffset()}
+
+var lastIdx=-1;
+function tick(){
+  var now=new Date();
+  var next=null,idx=-1;
+  for(var i=0;i<ALL.length;i++){if(ALL[i].dt>now){next=ALL[i];idx=i;break}}
+
+  var tEl=document.getElementById("nowTitle"),
+      mEl=document.getElementById("nowMeta"),
+      fEl=document.getElementById("nowFoot");
+
+  if(!next){
+    document.getElementById("cdD").textContent="0";
+    document.getElementById("cdH").textContent="00";
+    document.getElementById("cdM").textContent="00";
+    document.getElementById("cdS").textContent="00";
+    if(lastIdx!==-2){
+      tEl.textContent="行程已结束";
+      mEl.textContent="2027.01.11–01.16 台湾 6 日";
+      fEl.textContent="谢谢，路上小心。";
+      lastIdx=-2;
+    }
+    return;
+  }
+
+  if(idx!==lastIdx){
+    lastIdx=idx;
+    tEl.textContent=next.title;
+    var meta="D"+next.day+" · "+fmtTW(next.dt)+" 台湾时间";
+    if(localOffsetMin()!==480){
+      meta+="　｜　你的当地 "+new Intl.DateTimeFormat("zh-CN",{hour:"2-digit",minute:"2-digit",hour12:false}).format(next.dt);
+    }
+    mEl.textContent=meta;
+    fEl.textContent=next.note?next.note:"";
+  }
+
+  var diff=next.dt-now;
+  if(diff<0)diff=0;
+  var d=Math.floor(diff/86400000);
+  var h=Math.floor(diff%86400000/3600000);
+  var m=Math.floor(diff%3600000/60000);
+  var s=Math.floor(diff%60000/1000);
+  document.getElementById("cdD").textContent=d;
+  document.getElementById("cdH").textContent=pad(h);
+  document.getElementById("cdM").textContent=pad(m);
+  document.getElementById("cdS").textContent=pad(s);
+}
+
+function applyTheme(){
+  var h=new Date().getHours();
+  var night=(h<6||h>=18);
+  document.documentElement.setAttribute("data-theme",night?"night":"day");
+  var m=document.querySelector('meta[name="theme-color"]');
+  if(m)m.setAttribute("content",night?"#12141a":"#faf7f2");
+}
+
+applyTheme();
+tick();
+setInterval(tick,1000);
+setInterval(applyTheme,60000);
+</script>
+</body>
+</html>
