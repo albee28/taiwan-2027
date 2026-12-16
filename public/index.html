@@ -1,3 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#faf7f2">
+<title>台湾 6 日 · 2027.01.11–01.16</title>
+<style>
+:root{
+  --bg:#faf7f2;--card:#ffffff;--bg2:#f4efe7;--ink:#2b2622;--muted:#7a7168;
+  --line:#e6dfd4;--accent:#c2410c;--land:#ece4d7;--landline:#d8cdbb;
+  --shadow:0 1px 2px rgba(60,45,30,.06),0 4px 14px rgba(60,45,30,.04);
+}
+[data-theme="night"]{
+  --bg:#12141a;--card:#1a1d24;--bg2:#22262f;--ink:#e9e5df;--muted:#9a938a;
+  --line:#2b3038;--accent:#fb923c;--land:#1f242c;--landline:#333a45;
+  --shadow:0 1px 2px rgba(0,0,0,.5),0 4px 14px rgba(0,0,0,.3);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  line-height:1.62;font-size:15px;-webkit-font-smoothing:antialiased;
+  transition:background .5s ease,color .5s ease;
+  padding-bottom:calc(48px + env(safe-area-inset-bottom));
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+a{color:inherit;text-decoration:none}
+
+header{padding:30px 0 6px}
+h1{font-size:25px;margin:0 0 6px;letter-spacing:-.02em;font-weight:700}
+.sub{color:var(--muted);font-size:13px;letter-spacing:.01em}
+.tz{color:var(--muted);font-size:12px;margin-top:8px;padding:8px 11px;background:var(--bg2);border-radius:9px;display:inline-block}
+
+h2{font-size:12px;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:36px 0 12px;text-transform:uppercase}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+
+.now{padding:20px 18px 18px;margin-top:20px;position:relative;overflow:hidden}
+.now::before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--accent)}
+.now-label{font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700;text-transform:uppercase}
+.now-title{font-size:20px;font-weight:700;margin:7px 0 3px;letter-spacing:-.01em;line-height:1.35}
+.now-meta{font-size:13px;color:var(--muted)}
+.cd{display:flex;gap:7px;margin-top:16px}
+.cd>div{flex:1;text-align:center;background:var(--bg2);border-radius:11px;padding:11px 2px 9px}
+.cd b{display:block;font-size:25px;font-weight:700;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.cd span{font-size:10px;color:var(--muted);letter-spacing:.08em}
+.now-foot{margin-top:13px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:11px}
+
+.mapbox{padding:8px 8px 4px}
+svg.map{width:100%;height:auto;display:block}
+.island{fill:var(--land);stroke:var(--landline);stroke-width:1.6;stroke-linejoin:round}
+.rt{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.rt.dash{stroke-dasharray:6 5}
+.pt{fill:var(--card);stroke-width:2.4}
+.lbl{font-size:10.5px;fill:var(--muted);font-weight:600}
+.lbl.big{font-size:11.5px;fill:var(--ink);font-weight:700}
+.stay{fill:var(--accent);stroke:var(--card);stroke-width:2.4}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;padding:12px 14px 16px;border-top:1px solid var(--line);margin-top:6px}
+.legend div{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.legend i{width:16px;height:3px;border-radius:2px;display:block}
+
+.bk{padding:0;overflow:hidden}
+.bk-row{display:flex;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);align-items:flex-start}
+.bk-row:last-child{border-bottom:0}
+.bk-ic{width:30px;height:30px;border-radius:9px;background:var(--bg2);display:flex;align-items:center;justify-content:center;font-size:14px;flex:0 0 30px;margin-top:1px}
+.bk-b{flex:1;min-width:0}
+.bk-t{font-weight:650;font-size:14.5px;letter-spacing:-.01em}
+.bk-d{font-size:12.5px;color:var(--muted);margin-top:2px}
+.tag{display:inline-block;font-size:10.5px;padding:1.5px 7px;border-radius:20px;font-weight:700;letter-spacing:.03em;vertical-align:middle;margin-left:6px}
+.tag.ok{background:rgba(34,150,90,.13);color:#1a7a4a}
+.tag.wait{background:rgba(200,120,20,.14);color:#a8620c}
+[data-theme="night"] .tag.ok{background:rgba(52,211,153,.15);color:#5eead4}
+[data-theme="night"] .tag.wait{background:rgba(251,146,60,.16);color:#fdba74}
+
+.day{margin-bottom:14px;overflow:hidden}
+.day-h{display:flex;align-items:center;gap:11px;padding:15px 16px;border-bottom:1px solid var(--line)}
+.day-n{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;flex:0 0 34px}
+.day-t{flex:1;min-width:0}
+.day-t b{display:block;font-size:15px;letter-spacing:-.01em}
+.day-t span{font-size:12px;color:var(--muted)}
+.row{display:grid;grid-template-columns:52px 1fr;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);position:relative}
+.row:last-of-type{border-bottom:0}
+.row .tm{font-size:12.5px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;padding-top:2px;letter-spacing:-.01em}
+.row .ct{min-width:0}
+.row .ct b{font-weight:600;font-size:14.5px;display:block;letter-spacing:-.01em}
+.row .ct .nt{font-size:12.5px;color:var(--muted);margin-top:1px}
+.row .ct .nt.warn{color:#b45309}
+[data-theme="night"] .row .ct .nt.warn{color:#fbbf24}
+.row .ct a.pl{display:inline-block;margin-top:3px;font-size:12px;color:var(--accent);border-bottom:1px dashed currentColor;opacity:.9}
+.badge{display:inline-block;font-size:10px;padding:1px 6px;border-radius:5px;background:rgba(194,65,12,.1);color:var(--accent);font-weight:700;margin-left:6px;vertical-align:1px}
+[data-theme="night"] .badge{background:rgba(251,146,60,.15)}
+
+details{border-top:1px solid var(--line)}
+summary{padding:12px 16px;font-size:13px;color:var(--muted);cursor:pointer;list-style:none;display:flex;align-items:center;gap:7px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"▸";font-size:11px;transition:transform .2s}
+details[open] summary::before{transform:rotate(90deg)}
+.dbody{padding:0 16px 16px}
+.dbody svg{width:100%;height:auto;display:block;background:var(--bg2);border-radius:11px;margin-bottom:11px}
+.navbtn{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;padding:11px;border-radius:11px;background:var(--accent);color:#fff;font-size:13.5px;font-weight:700;letter-spacing:.01em}
+.navbtn:active{opacity:.8}
+
+.todo{padding:6px 16px 10px}
+.todo ol{margin:0;padding-left:20px}
+.todo li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.todo li:last-child{border-bottom:0}
+.todo li b{font-weight:650}
+.todo li em{font-style:normal;color:var(--muted);font-size:12.5px;display:block;margin-top:1px}
+.pri{display:inline-block;font-size:10px;font-weight:800;padding:1px 6px;border-radius:5px;margin-right:6px;vertical-align:1px;letter-spacing:.04em}
+.pri.p1{background:#c2410c;color:#fff}
+.pri.p2{background:var(--bg2);color:var(--muted);border:1px solid var(--line)}
+
+.tips{padding:6px 16px 14px}
+.tips dl{margin:0}
+.tips dt{font-weight:650;font-size:14px;margin-top:13px}
+.tips dt:first-child{margin-top:6px}
+.tips dd{margin:2px 0 0;font-size:13px;color:var(--muted);line-height:1.6}
+
+footer{text-align:center;color:var(--muted);font-size:11.5px;padding:36px 0 10px;line-height:1.8}
+@media(max-width:380px){
+  .cd b{font-size:21px}
+  .row{grid-template-columns:46px 1fr;gap:10px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>台湾 6 日</h1>
+  <div class="sub">2027.01.11 周一 — 01.16 周六 · 2 人 · 台北 · 花莲 · 高雄 · 小琉球</div>
+  <div class="tz">所有时间为台湾时间 UTC+8（与马来西亚同时区，无时差）</div>
+</header>
+
+<div class="card now">
+  <div class="now-label">此刻关注</div>
+  <div class="now-title" id="nowTitle">—</div>
+  <div class="now-meta" id="nowMeta"></div>
+  <div class="cd">
+    <div><b id="cdD">0</b><span>天</span></div>
+    <div><b id="cdH">00</b><span>时</span></div>
+    <div><b id="cdM">00</b><span>分</span></div>
+    <div><b id="cdS">00</b><span>秒</span></div>
+  </div>
+  <div class="now-foot" id="nowFoot"></div>
+</div>
+
+<h2>行程总览</h2>
+<div class="card mapbox">
+  <svg class="map" viewBox="0 0 400 560" role="img" aria-label="台湾行程总览地图">
+    <path class="island" d="M 248,58 C 272,72 292,120 302,185 C 312,255 302,330 275,392 C 248,452 200,505 162,518 C 138,526 124,508 132,472 C 145,415 158,352 162,292 C 167,225 176,148 200,98 C 214,70 234,50 248,58 Z"/>
+
+    <path class="rt" stroke="#e8734a" d="M 218,140 C 230,132 244,124 255,115"/>
+    <path class="rt" stroke="#3f8f6f" d="M 255,115 C 275,160 285,225 272,295"/>
+    <path class="rt" stroke="#4a7fd4" d="M 272,295 C 250,350 200,400 152,432"/>
+    <path class="rt" stroke="#d4a017" d="M 152,432 C 148,442 144,450 140,458 C 128,466 115,474 105,482"/>
+    <path class="rt dash" stroke="#a855c7" d="M 105,482 C 115,474 128,466 140,458 C 144,450 148,442 152,432 C 165,380 175,300 185,240 C 195,180 225,140 255,115 C 268,108 280,102 288,100"/>
+    <path class="rt" stroke="#8b8f96" d="M 255,115 C 242,122 230,132 218,140"/>
+
+    <circle class="stay" cx="255" cy="115" r="6"/>
+    <circle class="stay" cx="272" cy="295" r="6"/>
+    <circle class="stay" cx="152" cy="432" r="6"/>
+    <circle class="stay" cx="105" cy="482" r="6"/>
+
+    <circle class="pt" stroke="#8b8f96" cx="218" cy="140" r="3.4"/>
+    <circle class="pt" stroke="#a855c7" cx="288" cy="100" r="3.4"/>
+    <circle class="pt" stroke="#d4a017" cx="140" cy="458" r="3"/>
+
+    <text class="lbl" x="218" y="157" text-anchor="middle">桃机</text>
+    <text class="lbl big" x="243" y="110" text-anchor="end">台北 ×2</text>
+    <text class="lbl" x="298" y="96" text-anchor="start">九份</text>
+    <text class="lbl big" x="272" y="313" text-anchor="middle">花莲</text>
+    <text class="lbl big" x="140" y="429" text-anchor="end">高雄</text>
+    <text class="lbl" x="152" y="461" text-anchor="start">东港</text>
+    <text class="lbl big" x="105" y="501" text-anchor="middle">小琉球</text>
+  </svg>
+  <div class="legend">
+    <div><i style="background:#e8734a"></i>D1 桃机→台北</div>
+    <div><i style="background:#3f8f6f"></i>D2 台北→花莲</div>
+    <div><i style="background:#4a7fd4"></i>D3 花莲→高雄</div>
+    <div><i style="background:#d4a017"></i>D4 高雄→小琉球</div>
+    <div><i style="background:#a855c7"></i>D5 小琉球→台北→九份</div>
+    <div><i style="background:#8b8f96"></i>D6 台北→桃机</div>
+    <div><i style="background:var(--accent);border-radius:50%;width:8px;height:8px"></i>住宿</div>
+  </div>
+</div>
+
+<h2>机票 · 住宿 · 交通</h2>
+<div class="card bk" id="bkList"></div>
+<h2>逐日行程</h2>
+<div id="days"></div>
+
+<h2>待办清单</h2>
+<div class="card todo">
+<ol>
+  <li><span class="pri p1">最急</span><b>台铁 台北→花莲 1/12 09:45</b><em>乘车日前约 4 周开放订票，普悠玛／太鲁阁号热门班次会先卖完。订位时选双数座位靠海。</em></li>
+  <li><span class="pri p1">最急</span><b>台铁 花莲→高雄 1/13 06:00</b><em>已开放订票。这段是南回线，班次少，务必先确认 06:00 这班存在。</em></li>
+  <li><span class="pri p1">最急</span><b>高铁 左营→台北 1/15 11:30</b><em>注意：必须是高铁（约 2h）。台铁要 4.5h，13:30 到台北不成立，整个平溪＋九份下午会崩。票价约 NT$1,490／人。</em></li>
+  <li><span class="pri p1">最急</span><b>住宿 1/15 台北丽莱商旅</b><em>那晚是周六，台北周六房价明显高于平日，越晚越贵。</em></li>
+  <li><span class="pri p2">其次</span><b>住宿 1/11 N Hotel（台北·西门町）</b><em>双人床，不含早。</em></li>
+  <li><span class="pri p2">其次</span><b>住宿 1/12 康桥商旅花莲馆</b><em>双人床，含早。距花莲车站步行 450m。</em></li>
+  <li><span class="pri p2">其次</span><b>住宿 1/13 康桥商旅站前馆（高雄）</b><em>双人床，含早。距高雄车站步行 10 分钟。</em></li>
+  <li><span class="pri p2">其次</span><b>住宿 1/14 乐屿海景民宿（小琉球）</b><em>双人床，不含早。海景房数量少，先订。</em></li>
+  <li><span class="pri p2">其次</span><b>船票 东港→小琉球 1/14 09:30</b><em>东琉线快船，约 25 分钟。</em></li>
+  <li><span class="pri p2">其次</span><b>船票 小琉球→东港 1/15 09:00</b><em>订最早班。1 月东北季风季，风浪大时会临时停航，务必问清停航能否改期／退票。</em></li>
+  <li><span class="pri p2">其次</span><b>花莲包车 1/12 下午</b><em>太鲁阁＋七星潭半日，2 人约 NT$2,500–3,500／车，需询价。公共交通班次撑不住这个组合。</em></li>
+  <li><span class="pri p2">其次</span><b>小琉球电动协力车 1/14–1/15</b><em>双人免驾照车。务必确认还车时间——1/15 早上 07:45 就要 checkout 赶船。</em></li>
+  <li><span class="pri p2">其次</span><b>台湾好行 9127D 1/14 08:00 班次</b><em>这条线班次不多，08:00 是否真有这班要核实。错过就要等下一班，整条船班链条会乱。</em></li>
+  <li><span class="pri p2">其次</span><b>打狗英国领事馆 开放时间</b><em>你排 15:00 到，需确认闭馆时间。若 17:00 关，只有 1.5 小时。</em></li>
+  <li><span class="pri p2">其次</span><b>太鲁阁步道开放状况</b><em>出发前一周查太鲁阁国家公园官网。0403 地震后多处长期管制，砂卡礑步道封闭，燕子口、长春祠各有管制。</em></li>
+  <li><span class="pri p2">其次</span><b>入台证／签证</b><em>马来西亚护照需事先办入出境许可，确认已办好。</em></li>
+  <li><span class="pri p2">其次</span><b>九份 965 末班车备案</b><em>末班 21:00。你 20:30 从基山观海亭出发，走到站牌 10–15 分钟，非常紧。错过只能打车（NT$1,000+）或搭 1062 到忠孝复兴。</em></li>
+  <li><span class="pri p2">其次</span><b>把 5 家酒店的地址和电话发我</b><em>订房确认单出来后我补进页面。目前页面只放酒店名称和区域。</em></li>
+</ol>
+</div>
+
+<h2>实用贴士</h2>
+<div class="card tips">
+<dl>
+  <dt>时区</dt>
+  <dd>台湾与马来西亚同为 UTC+8，全程没有时差，航班时间不用换算。本页倒计时按绝对时间戳计算，你从任何时区打开都算对。</dd>
+
+  <dt>悠游卡</dt>
+  <dd>桃园机场 T1 入境大厅买。捷运、公车、台铁区间车都能刷。1/15 台北车站寄放行李约 NT$90。</dd>
+
+  <dt>台铁 vs 高铁</dt>
+  <dd>台铁开放乘车日前约 4 周订票。左营→台北：高铁约 2 小时、NT$1,490；台铁约 4.5 小时、NT$650。1/15 这段必须坐高铁。</dd>
+
+  <dt>小琉球船班</dt>
+  <dd>1 月是东北季风季，东港—小琉球风浪大时会临时停航。你的链条是 1/15 下岛 → 东港打车 → 左营高铁 → 台北 → 1/16 飞机，只要 1/15 停航后面全断。订最早班，并想好备案（改住东港、1/16 直接东港→桃园）。</dd>
+
+  <dt>七星潭</dt>
+  <dd>冬季东北季风，浪大、风沙强，是砾石滩，禁止下水。40 分钟拍照看海足够。</dd>
+
+  <dt>太鲁阁</dt>
+  <dd>0403 地震后多处步道长期管制，砂卡礑步道封闭。出发前一周必须查官网「步道开放状况」。备选：游客中心周边、布洛湾台地、仅峡谷观景。</dd>
+
+  <dt>九份</dt>
+  <dd>965 公车末班 21:00。竖崎路红灯笼石阶到基山观海亭是同一条路往上走，看完夜景要留足 15 分钟走回站牌。</dd>
+
+  <dt>机场捷运</dt>
+  <dd>A1 台北车站到桃园机场，认准紫色直达车，约 35 分钟。1/16 12:20 到机场，15:10 起飞，起飞前 2h50m，充裕。</dd>
+
+  <dt>1 月气温</dt>
+  <dd>台北 15–19°C，高雄 18–24°C，小琉球风大偏凉。花莲、九份山区体感更低，带一件防风外套。</dd>
+
+  <dt>隐私</dt>
+  <dd>本页是公开网址，任何人都能打开。页面内不含任何确认号、订单号、证件号、房间号、邮箱或手机号。这些请自己另存。</dd>
+</dl>
+</div>
 <footer>
   台湾 6 日 · 2027.01.11–01.16<br>
   所有时间均为台湾时间 UTC+8
